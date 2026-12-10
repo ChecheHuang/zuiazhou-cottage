@@ -8,6 +8,10 @@ import {
   type SaveResult,
 } from "@/app/admin/(panel)/actions";
 import { IMAGE_ACCEPT, uploadImage } from "@/lib/admin/upload-client";
+import {
+  IS_UPLOAD_PAUSED,
+  UPLOAD_PAUSED_MESSAGE,
+} from "@/lib/admin/upload-pause";
 import { cn } from "@/lib/cn";
 
 interface SlotEditorProps {
@@ -134,6 +138,11 @@ export const SlotEditor = ({
             </span>
           </h3>
           {hint && <p className="mt-1 text-xs text-brand-ink/60">{hint}</p>}
+          {IS_UPLOAD_PAUSED && (
+            <p className="mt-1 text-xs text-amber-700">
+              {UPLOAD_PAUSED_MESSAGE}
+            </p>
+          )}
         </div>
         <div className="flex items-center gap-2">
           {isCustom && (
@@ -149,7 +158,8 @@ export const SlotEditor = ({
           <button
             type="button"
             onClick={() => fileInput.current?.click()}
-            disabled={busy}
+            disabled={busy || IS_UPLOAD_PAUSED}
+            title={IS_UPLOAD_PAUSED ? UPLOAD_PAUSED_MESSAGE : undefined}
             className="rounded-full bg-brand px-4 py-1.5 text-sm font-medium text-white hover:opacity-90 disabled:opacity-50"
           >
             {multiple ? "新增照片" : "更換照片"}

@@ -1,5 +1,9 @@
 import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
 import { isAdmin } from "@/lib/admin-auth";
+import {
+  IS_UPLOAD_PAUSED,
+  UPLOAD_PAUSED_MESSAGE,
+} from "@/lib/admin/upload-pause";
 
 // 瀏覽器直接把圖片傳到 Vercel Blob，這支 API 只負責簽發上傳權杖。
 // 這樣就不受 Vercel Function 4.5MB 請求大小的限制。
@@ -12,6 +16,7 @@ export async function POST(request: Request): Promise<Response> {
       request,
       onBeforeGenerateToken: async (pathname) => {
         if (!(await isAdmin())) throw new Error("未登入或登入已過期");
+        if (IS_UPLOAD_PAUSED) throw new Error(UPLOAD_PAUSED_MESSAGE);
         if (!pathname.startsWith("site-images/")) {
           throw new Error("上傳路徑不合法");
         }

@@ -4,6 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { resetContent, saveContent } from "@/app/admin/(panel)/content/actions";
 import { IMAGE_ACCEPT, uploadImage } from "@/lib/admin/upload-client";
+import {
+  IS_UPLOAD_PAUSED,
+  UPLOAD_PAUSED_MESSAGE,
+} from "@/lib/admin/upload-pause";
 import { cn } from "@/lib/cn";
 import { useUnsavedGuard } from "./useUnsavedGuard";
 import {
@@ -122,7 +126,8 @@ const ImageInput = ({
       <div>
         <button
           type="button"
-          disabled={uploading}
+          disabled={uploading || IS_UPLOAD_PAUSED}
+          title={IS_UPLOAD_PAUSED ? UPLOAD_PAUSED_MESSAGE : undefined}
           onClick={() => input.current?.click()}
           className="rounded-full border border-brand-soft/60 px-3 py-1.5 text-sm text-brand-ink hover:bg-brand-soft/30 disabled:opacity-50"
         >
@@ -136,6 +141,9 @@ const ImageInput = ({
           >
             移除圖片
           </button>
+        )}
+        {IS_UPLOAD_PAUSED && (
+          <p className="mt-1 text-xs text-amber-700">{UPLOAD_PAUSED_MESSAGE}</p>
         )}
         {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
       </div>
@@ -212,12 +220,16 @@ export const ImagesInput = ({
       </ul>
       <button
         type="button"
-        disabled={uploading}
+        disabled={uploading || IS_UPLOAD_PAUSED}
+        title={IS_UPLOAD_PAUSED ? UPLOAD_PAUSED_MESSAGE : undefined}
         onClick={() => input.current?.click()}
         className="mt-2 rounded-full border border-brand-soft/60 px-3 py-1.5 text-sm text-brand-ink hover:bg-brand-soft/30 disabled:opacity-50"
       >
         {uploading ? "上傳中…" : "＋ 新增圖片"}
       </button>
+      {IS_UPLOAD_PAUSED && (
+        <p className="mt-1 text-xs text-amber-700">{UPLOAD_PAUSED_MESSAGE}</p>
+      )}
       {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
       <input
         ref={input}
