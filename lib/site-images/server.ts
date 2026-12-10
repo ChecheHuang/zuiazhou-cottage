@@ -3,6 +3,7 @@ import { asc } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
 import { db } from "@/lib/db";
 import { siteImages } from "@/lib/db/schema";
+import { rescueImageUrls } from "./rescued";
 import { SLOT_MAP, type SiteImageOverrides } from "./slots";
 
 export const SITE_IMAGES_TAG = "site-images";
@@ -28,7 +29,7 @@ const getCachedOverrides = unstable_cache(loadOverrides, ["site-images"], {
 // 資料庫連不上時退回預設圖片，網站不會因此掛掉。
 export const getSiteImageOverrides = async (): Promise<SiteImageOverrides> => {
   try {
-    return await getCachedOverrides();
+    return rescueImageUrls(await getCachedOverrides());
   } catch (error) {
     console.error("[site-images] 讀取資料庫失敗，改用預設圖片", error);
     return {};

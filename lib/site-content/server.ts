@@ -2,6 +2,7 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import { db } from "@/lib/db";
 import { siteContent } from "@/lib/db/schema";
+import { rescueImageUrls } from "@/lib/site-images/rescued";
 import { BLOCKS, BLOCK_MAP } from "./registry";
 import {
   mergeBlockValue,
@@ -46,7 +47,7 @@ const getCachedOverrides = unstable_cache(loadOverrides, ["site-content"], {
 // 前台用：有快取；資料庫連不上時退回預設文字
 export const getContentOverrides = async (): Promise<ContentOverrides> => {
   try {
-    return await getCachedOverrides();
+    return rescueImageUrls(await getCachedOverrides());
   } catch (error) {
     console.error("[site-content] 讀取資料庫失敗，改用預設文字", error);
     return {};
