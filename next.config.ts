@@ -3,6 +3,9 @@ import { codeInspectorPlugin } from "code-inspector-plugin";
 
 const nextConfig: NextConfig = {
   images: {
+    // 預設 4 小時過期，過期後每種尺寸、格式都會回 Blob 重抓整張原圖，吃光 Blob 流量。
+    // Blob 網址帶隨機碼，換圖就是新網址，快取放久不會看到舊圖。
+    minimumCacheTTL: 60 * 60 * 24 * 31,
     remotePatterns: [
       {
         protocol: "https",

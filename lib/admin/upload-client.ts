@@ -1,4 +1,5 @@
 import { upload } from "@vercel/blob/client";
+import { compressImage } from "./compress-image";
 
 export const IMAGE_ACCEPT = "image/jpeg,image/png,image/webp,image/avif";
 const MULTIPART_THRESHOLD = 8 * 1024 * 1024;
@@ -21,8 +22,9 @@ const safeBase = (file: File) =>
 const safeFolder = (folder: string) =>
   folder.replace(/[^a-zA-Z0-9._-]+/g, "-").slice(0, 80) || "misc";
 
-// 瀏覽器直接上傳到 Vercel Blob，回傳圖片網址
-export const uploadImage = async (folder: string, file: File) => {
+// 瀏覽器先縮圖再直接上傳到 Vercel Blob，回傳圖片網址
+export const uploadImage = async (folder: string, original: File) => {
+  const file = await compressImage(original);
   const pathname = `site-images/${safeFolder(folder)}/${safeBase(file)}.${extOf(file)}`;
   const blob = await upload(pathname, file, {
     access: "public",
