@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BackgroundSlideshow } from "@/components/BackgroundSlideshow";
 import { BirthdayPlan } from "@/components/BirthdayPlan";
+import { GenderRevealPlan } from "@/components/GenderRevealPlan";
 import { HeroIntro } from "@/components/HeroIntro";
 import { HostIntro } from "@/components/HostIntro";
 import { NoticeList } from "@/components/NoticeList";
@@ -81,6 +82,7 @@ export default async function BabyPartyPage() {
         <PhotoGallery />
         <BackgroundSlideshow />
         <BirthdayPlan />
+        <GenderRevealPlan />
       </main>
       <SiteFooter />
     </>

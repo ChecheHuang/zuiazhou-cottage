@@ -6,6 +6,7 @@ import * as budget from "./blocks/budget";
 import * as contact from "./blocks/contact";
 import * as faq from "./blocks/faq";
 import * as food from "./blocks/food";
+import * as genderReveal from "./blocks/gender-reveal";
 import * as home from "./blocks/home";
 import * as invite from "./blocks/invite";
 import * as layout from "./blocks/layout";
@@ -23,6 +24,7 @@ const modules = [
   home,
   babyParty,
   play,
+  genderReveal,
   invite,
   ai,
   about,

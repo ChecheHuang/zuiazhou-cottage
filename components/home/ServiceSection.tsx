@@ -7,6 +7,10 @@ import { useContent } from "@/components/SiteContentProvider";
 import { homeService } from "@/lib/site-content/blocks/home";
 import { SectionHeading } from "@/components/SectionHeading";
 
+// 卡片可在後台增刪，所以用服務名稱判斷；其他服務先到派對頁最上方
+const serviceHref = (title: string) =>
+  title.includes("性別") ? "/baby-party#gender" : "/baby-party";
+
 export const ServiceSection = () => {
   const c = useContent(homeService);
   return (
@@ -42,7 +46,7 @@ export const ServiceSection = () => {
               transition={{ duration: 0.7, ease: "easeOut" }}
             >
               <Link
-                href="/baby-party"
+                href={serviceHref(s.title)}
                 className="group block overflow-hidden rounded-3xl bg-white shadow-[0_8px_32px_rgba(237,160,157,0.10)] ring-1 ring-brand-soft/30 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_24px_48px_rgba(237,160,157,0.20)]"
               >
                 <div className="relative aspect-[4/3] overflow-hidden">

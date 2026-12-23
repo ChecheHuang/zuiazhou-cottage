@@ -42,12 +42,13 @@ const NAV_ITEMS: NavItem[] = [
     labelKey: "navBabyParty",
     children: [
       { href: "/baby-party", labelKey: "navBabyPartyZhuazhou" },
-      // 收涎、性別揭曉還沒有獨立區塊，先跳到包場方案；
-      // 用各自的錨點（放在方案區最上方），選單才只會亮使用者點的那一項
+      // 收涎還沒有獨立區塊，先跳到包場方案；
+      // 用自己的錨點（放在方案區最上方），選單才只會亮使用者點的那一項
       { href: "/baby-party#saliva", labelKey: "navBabyPartySaliva" },
       { href: "/baby-party#birthday", labelKey: "navBabyPartyBirthday" },
       { href: "/baby-party#gender", labelKey: "navBabyPartyGender" },
       { href: "/play", labelKey: "navBabyPartyPlay" },
+      { href: "/gender-reveal", labelKey: "navBabyPartyGenderPlay" },
       { href: "/invite", labelKey: "navBabyPartyInvite" },
     ],
   },

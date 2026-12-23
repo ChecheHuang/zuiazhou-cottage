@@ -620,3 +620,63 @@ export const partyBirthdayPlan = defineBlock({
     ],
   },
 });
+
+export const partyGenderPlan = defineBlock({
+  key: "party.genderPlan",
+  page: PAGE,
+  label: "性別揭曉派對",
+  description:
+    "頁面最下方的性別揭曉派對介紹，選單的「性別揭曉派對」會跳到這裡。",
+  fields: [
+    { type: "text", key: "eyebrow", label: "標題上方小字（英文）" },
+    { type: "text", key: "title", label: "標題" },
+    { type: "text", key: "intro", label: "標題下方說明", multiline: true },
+    {
+      type: "list",
+      key: "features",
+      label: "派對特色（圓點條列）",
+      of: "text",
+      itemLabel: "特色",
+    },
+    { type: "text", key: "stepsTitle", label: "流程標題" },
+    {
+      type: "list",
+      key: "steps",
+      label: "流程步驟",
+      of: "text",
+      itemLabel: "步驟",
+      hint: "每一條前面會自動加上編號",
+    },
+    { type: "text", key: "lineButton", label: "LINE 詢問按鈕" },
+    {
+      type: "text",
+      key: "lineMessage",
+      label: "LINE 詢問按鈕帶入的文字",
+      multiline: true,
+    },
+    { type: "text", key: "playText", label: "模擬性別趴：說明文字" },
+    { type: "text", key: "playButton", label: "模擬性別趴：按鈕文字" },
+  ],
+  defaults: {
+    eyebrow: "Gender Reveal",
+    title: "性別揭曉派對",
+    intro:
+      "是小王子還是小公主？\n邀請最親愛的家人朋友，一起見證答案揭曉的驚喜時刻。",
+    features: [
+      "四大主題場地可選，包場不受打擾",
+      "氣球與主題佈置，怎麼拍都好看",
+      "攝影與餐點可依需求加購",
+    ],
+    stepsTitle: "怎麼安排",
+    steps: [
+      "用 LINE 告訴我們預計日期與人數",
+      "一起討論場地、佈置與揭曉方式",
+      "派對當天，和親友一起揭曉答案",
+    ],
+    lineButton: "LINE 詢問內容與報價",
+    lineMessage:
+      "您好！我想詢問性別揭曉派對\n預計日期：\n人數約：\n想了解的場地：",
+    playText: "先在線上玩玩看，也能做驚喜連結傳給親友！",
+    playButton: "玩模擬性別趴 →",
+  },
+});

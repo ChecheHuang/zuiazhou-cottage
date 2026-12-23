@@ -9,6 +9,9 @@
   --color-brand-beige: #ffeee1;
   /* 實心按鈕底色：比品牌粉深一些，白字對比 ≥ 4.5（無障礙標準）；標題、裝飾仍用 --color-brand */
   --color-brand-strong: #c24c70;
+  /* 性別揭曉專用：顏色代表答案，不跟著主題配色改變 */
+  --color-boy: #8ec5f2;
+  --color-girl: #f7a1c0;
 
   --font-sans: var(--font-noto-tc), "Noto Sans TC", ui-sans-serif, system-ui,
     sans-serif;

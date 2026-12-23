@@ -17,6 +17,7 @@ const PAGES: { path: string; name: string; desc: string }[] = [
   { path: "/products", name: "商品專區", desc: "抓周道具與紀念商品" },
   { path: "/budget", name: "派對預算試算", desc: "選場地、攝影、加購與餐點，算出預估總花費" },
   { path: "/play", name: "線上模擬抓周", desc: "線上抓周小遊戲" },
+  { path: "/gender-reveal", name: "線上模擬性別趴", desc: "戳氣球揭曉寶寶性別的小遊戲，可做驚喜連結傳給親友" },
   { path: "/invite", name: "派對邀請文案產生器", desc: "抓周、收涎、生日、性別揭曉邀請文案" },
   { path: "/faq", name: "常見問題", desc: "流程、人數、攝影、寵物、雙寶加價等問答" },
   { path: "/about", name: "關於我們", desc: "主理人與團隊介紹" },

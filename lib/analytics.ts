@@ -12,6 +12,7 @@ export type TrackEventName =
   | "click_social" // 前往 IG／FB
   | "calculate_budget" // 預算試算選了場地
   | "finish_play" // 完成一次線上模擬抓周
+  | "finish_gender_reveal" // 在模擬性別趴戳破氣球
   | "generate_invite"; // 產生邀請文案
 
 // 依連結網址判斷是哪一種轉換；不是要追蹤的連結回傳 null

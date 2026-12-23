@@ -54,6 +54,14 @@ export const SITE_PAGES: SitePageSection[] = [
     slotPages: [],
   },
   {
+    slug: "gender-reveal",
+    label: "線上模擬性別趴",
+    icon: "🎈",
+    href: "/gender-reveal",
+    blockPages: ["模擬性別趴"],
+    slotPages: [],
+  },
+  {
     slug: "invite",
     label: "派對邀請文案",
     icon: "💌",
@@ -213,6 +221,7 @@ export const ADMIN_NAV: NavGroup[] = [
         children: [
           pageLink("baby-party", "寶寶派對頁"),
           pageLink("play"),
+          pageLink("gender-reveal"),
           pageLink("invite"),
         ],
       },
