@@ -4,8 +4,16 @@ export const GENDERS = ["boy", "girl"] as const;
 export type Gender = (typeof GENDERS)[number];
 
 export const GENDER_REVEAL_PATH = "/gender-reveal";
-/** 氣球要戳幾下才會爆 */
-export const PUMPS_TO_POP = 5;
+/** 氣球要戳幾下才會爆：後台沒設定或填的不是數字時用這個值 */
+export const DEFAULT_PUMPS_TO_POP = 50;
+export const MAX_PUMPS_TO_POP = 200;
+
+// 後台存的是文字；先轉半形，中文輸入法打的全形數字也能用
+export const parsePumpsToPop = (raw: string): number => {
+  const text = raw.normalize("NFKC").trim();
+  if (!/^\d+$/.test(text)) return DEFAULT_PUMPS_TO_POP;
+  return Math.min(Math.max(Number(text), 1), MAX_PUMPS_TO_POP);
+};
 
 const CODE_LENGTH = 8;
 const CODE_CHARS = "abcdefghijkmnpqrstuvwxyz23456789";

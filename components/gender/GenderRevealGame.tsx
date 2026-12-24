@@ -11,8 +11,8 @@ import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 import {
   GENDER_REVEAL_PATH,
-  PUMPS_TO_POP,
   genderOfCode,
+  parsePumpsToPop,
   randomGender,
   type Gender,
 } from "@/lib/gender/reveal";
@@ -95,6 +95,7 @@ export const GenderRevealGame = ({
     }
   }, [phase.kind, reduced]);
 
+  const pumpsToPop = parsePumpsToPop(c.pumpsToPop);
   const babyName = surprise ? surprise.babyName : cleanBabyName(nameInput);
   const displayName = babyName || c.defaultName;
   const genderNames: Record<Gender, string> = {
@@ -111,7 +112,7 @@ export const GenderRevealGame = ({
     // iOS 要在點擊當下啟用音效
     sfx.unlock();
     const pumps = phase.pumps + 1;
-    if (pumps < PUMPS_TO_POP) {
+    if (pumps < pumpsToPop) {
       sfx.pop();
       setPhase({ kind: "balloon", pumps });
       return;
@@ -171,7 +172,7 @@ export const GenderRevealGame = ({
 
   const hint =
     phase.kind === "balloon" && phase.pumps > 0
-      ? c.pumpHint.replaceAll("{count}", String(PUMPS_TO_POP - phase.pumps))
+      ? c.pumpHint.replaceAll("{count}", String(pumpsToPop - phase.pumps))
       : c.balloonHint;
 
   return (
@@ -310,7 +311,7 @@ export const GenderRevealGame = ({
           ) : (
             <>
               <BalloonStage
-                pumps={phase.kind === "balloon" ? phase.pumps : PUMPS_TO_POP}
+                progress={phase.kind === "balloon" ? phase.pumps / pumpsToPop : 1}
                 burst={phase.kind === "burst" ? phase.gender : null}
                 hint={hint}
                 reduced={reduced}

@@ -1,3 +1,4 @@
+import { DEFAULT_PUMPS_TO_POP, MAX_PUMPS_TO_POP } from "@/lib/gender/reveal";
 import { defineBlock } from "../schema";
 
 // 模擬性別趴小遊戲（/gender-reveal）
@@ -43,6 +44,12 @@ export const genderGame = defineBlock({
     { type: "text", key: "defaultName", label: "沒填小名時的稱呼" },
     { type: "text", key: "boyName", label: "男生的稱呼" },
     { type: "text", key: "girlName", label: "女生的稱呼" },
+    {
+      type: "text",
+      key: "pumpsToPop",
+      label: "氣球要戳幾下才會破",
+      hint: `填 1～${MAX_PUMPS_TO_POP} 的數字；填的不是數字時會用 ${DEFAULT_PUMPS_TO_POP} 下`,
+    },
     { type: "text", key: "balloonHint", label: "還沒戳氣球時的提示" },
     {
       type: "text",
@@ -105,6 +112,7 @@ export const genderGame = defineBlock({
     defaultName: "寶寶",
     boyName: "小王子",
     girlName: "小公主",
+    pumpsToPop: String(DEFAULT_PUMPS_TO_POP),
     balloonHint: "點氣球，把它戳破！",
     pumpHint: "再戳 {count} 下！",
     resultTitle: "{name}是{gender}！",

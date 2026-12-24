@@ -2,7 +2,7 @@
 
 import { useId } from "react";
 import { motion } from "framer-motion";
-import { PUMPS_TO_POP, type Gender } from "@/lib/gender/reveal";
+import type { Gender } from "@/lib/gender/reveal";
 
 const START_SCALE = 0.6;
 const FULL_SCALE = 1.1;
@@ -69,13 +69,14 @@ export const MysteryBalloon = () => {
 };
 
 export const BalloonStage = ({
-  pumps,
+  progress,
   burst,
   hint,
   reduced,
   onPump,
 }: {
-  pumps: number;
+  /** 離爆開的進度，0～1 */
+  progress: number;
   /** 氣球爆開時的性別；還沒爆是 null */
   burst: Gender | null;
   hint: string;
@@ -111,8 +112,7 @@ export const BalloonStage = ({
         className="-mt-8 block h-72"
         initial={false}
         animate={{
-          scale:
-            START_SCALE + (FULL_SCALE - START_SCALE) * (pumps / PUMPS_TO_POP),
+          scale: START_SCALE + (FULL_SCALE - START_SCALE) * progress,
         }}
         transition={
           reduced
